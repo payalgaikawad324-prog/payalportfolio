@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payal Gaikwad - Developer Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: #0a0a0a;
+            color: #00ff41;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Keyboard Background Pattern */
+        .keyboard-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+        }
+
+        .circuit-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 191, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Flying Programming Languages */
+        .flying-code {
+            position: fixed;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            pointer-events: none;
+            z-index: 1;
+            text-shadow: 0 0 10px currentColor;
+            animation: flyAcross 15s linear infinite;
+        }
+
+        @keyframes flyAcross {
+            0% {
+                transform: translateX(-100px) translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header - Keyboard Style */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid #00ff41;
+            box-shadow: 0 5px 30px rgba(0, 255, 65, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #00ff41, #00bfff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .key-button {
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            color: #00ff41;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 65, 0.2),
+                        inset 0 -3px 8px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .key-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 255, 65, 0.5),
+                        inset 0 -1px 3px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+        }
+
+        .key-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 10px rgba(0, 255, 65, 0.3),
+                        inset 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00ff41, #00bfff, #ff00ff, #00ff41);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s linear infinite;
+            text-shadow: 0 0 40px rgba(0, 255, 65, 0.5);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .typing-text {
+            font-size: 2rem;
+            color: #00bfff;
+            margin-bottom: 2rem;
+            min-height: 2.5rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5rem;
+            background: #00ff41;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .enter-key {
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            background: linear-gradient(145deg, #00ff41, #00cc33);
+            border: none;
+            border-radius: 12px;
+            color: #0a0a0a;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0, 255, 65, 0.4),
+                        inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .enter-key:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 255, 65, 0.6);
+        }
+
+        .enter-key:active {
+            transform: translateY(2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #00ff41;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            margin: 1rem auto;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #00ff41; }
+            50% { box-shadow: 0 0 20px #00ff41, 0 0 30px #00ff41; }
+        }
+
+        /* Keyboard Keys Grid */
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .keyboard-key {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #00ff41;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 255, 65, 0.2),
+                        inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .keyboard-key::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .keyboard-key:hover::before {
+            animation: shine 1.5s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .keyboard-key:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #00bfff;
+            box-shadow: 0 15px 40px rgba(0, 255, 65, 0.5),
+                        0 0 30px rgba(0, 191, 255, 0.3);
+        }
+
+        .key-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .keyboard-key h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #00bfff;
+        }
+
+        .keyboard-key p {
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .project-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 3px solid #ff00ff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.2);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            border-color: #00bfff;
+            box-shadow: 0 15px 50px rgba(0, 191, 255, 0.4);
+        }
+
+        .project-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #ff00ff;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid #00ff41;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #00ff41;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 3px solid #00ff41;
+            box-shadow: 0 10px 40px rgba(0, 255, 65, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            color: #00bfff;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #0a0a0a;
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00bfff;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border-top: 3px solid #00ff41;
+            margin-top: 5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-key {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-key:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .typing-text { font-size: 1.3rem; }
+            .section-title { font-size: 2rem; }
+            nav { flex-wrap: wrap; }
+            .keyboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="keyboard-bg"></div>
+    <div class="circuit-overlay"></div>
+
+    <!-- Flying Programming Languages -->
+    <div id="flyingCode"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">PAYAL.DEV</div>
+            <nav>
+                <a href="#about" class="key-button">ABOUT</a>
+                <a href="#skills" class="key-button">SKILLS</a>
+                <a href="#projects" class="key-button">PROJECTS</a>
+                <a href="#contact" class="key-button">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PAYAL GAIKWAD</h1>
+            <div class="typing-text">
+                <span id="typingText"></span><span class="cursor"></span>
+            </div>
+            <div class="hero-buttons">
+                <button class="enter-key" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">
+                    ⏎ VIEW PROJECTS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">[ ABOUT ME ]</h2>
+        <div class="keyboard-key" style="max-width: 900px; margin: 0 auto;">
+            <div class="key-icon">👨‍💻</div>
+            <p style="color: #00ff41; font-size: 1.2rem; line-height: 2;">
+                Hello! I'm <span style="color: #00bfff; font-weight: bold;">Payal Gaikwad</span>, a passionate BCA 3rd year student 
+                with a deep love for coding and technology. I transform ideas into reality through elegant code and creative solutions. 
+                My journey in computer applications has equipped me with a diverse skill set, and I'm constantly exploring new 
+                technologies to stay ahead in this ever-evolving field. I believe in writing clean, efficient code that makes a difference.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">[ PROGRAMMING ARSENAL ]</h2>
+        <div class="keyboard-grid">
+            <div class="keyboard-key">
+                <div class="key-icon">🐍</div>
+                <h3>PYTHON</h3>
+                <p>Backend development, scripting, data analysis</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">☕</div>
+                <h3>JAVA</h3>
+                <p>OOP, application development, Android</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">🌐</div>
+                <h3>HTML/CSS</h3>
+                <p>Responsive web design, modern UI/UX</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">⚡</div>
+                <h3>JAVASCRIPT</h3>
+                <p>Interactive web apps, DOM manipulation</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">🗄️</div>
+                <h3>SQL</h3>
+                <p>Database design, queries, optimization</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">📱</div>
+                <h3>C/C++</h3>
+                <p>System programming, algorithms, DSA</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">🔗</div>
+                <h3>GIT</h3>
+                <p>Version control, collaboration, GitHub</p>
+            </div>
+            <div class="keyboard-key">
+                <div class="key-icon">🎨</div>
+                <h3>UI/UX</h3>
+                <p>Design thinking, prototyping, Figma</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">[ PROJECT SHOWCASE ]</h2>
+        
+        <div class="project-card">
+            <h3>01. E-Commerce Web Application</h3>
+            <p style="color: #888; line-height: 1.8; margin-top: 1rem;">
+                A full-stack e-commerce platform with user authentication, product catalog, shopping cart, 
+                and payment gateway integration. Built with modern web technologies and responsive design principles.
+            </p>
+            <div class="project-tech">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">SQL</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <h3>02. Student Management System</h3>
+            <p style="color: #888; line-height: 1.8; margin-top: 1rem;">
+                Desktop application for managing student records, attendance, grades, and reports. 
+                Features include data visualization, automated report generation, and secure database management.
+            </p>
+            <div class="project-tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Swing</span>
+                <span class="tech-tag">JDBC</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <h3>03. Portfolio Website Generator</h3>
+            <p style="color: #888; line-height: 1.8; margin-top: 1rem;">
+                A dynamic tool that generates customizable portfolio websites with multiple themes. 
+                Users can input their details and instantly preview different design templates.
+            </p>
+            <div class="project-tech">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">Firebase</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">[ GET IN TOUCH ]</h2>
+        <div class="contact-container">
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>▸ NAME</label>
+                    <input type="text" placeholder="Enter your name..." required>
+                </div>
+                <div class="form-group">
+                    <label>▸ EMAIL</label>
+                    <input type="email" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>▸ MESSAGE</label>
+                    <textarea rows="6" placeholder="Type your message here..." required></textarea>
+                </div>
+                <button type="submit" class="enter-key" style="width: 100%;">
+                    ⏎ SEND MESSAGE
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 1rem;">
+            &lt;/&gt; Crafted with passion by Payal Gaikwad
+        </p>
+        <div class="social-links">
+            <div class="social-key">💼</div>
+            <div class="social-key">🐙</div>
+            <div class="social-key">🔗</div>
+            <div class="social-key">📧</div>
+        </div>
+        <p style="margin-top: 2rem; color: #666;">
+            © 2024 Payal Gaikwad | BCA Student | Developer
+        </p>
+    </footer>
+
+    <script>
+        // Typing Animation
+        const phrases = [
+            'BCA 3rd Year Student',
+            'Full Stack Developer',
+            'Problem Solver',
+            'Creative Coder',
+            'Tech Enthusiast'
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }
+
+            const speed = isDeleting ? 50 : 100;
+            setTimeout(typeEffect, speed);
+        }
+
+        typeEffect();
+
+        // Flying Programming Languages
+        const languages = [
+            { text: 'PYTHON', color: '#3776ab' },
+            { text: 'JAVA', color: '#f89820' },
+            { text: 'HTML', color: '#e34c26' },
+            { text: 'CSS', color: '#264de4' },
+            { text: 'JAVASCRIPT', color: '#f0db4f' },
+            { text: 'SQL', color: '#00758f' },
+            { text: 'C++', color: '#00599c' },
+            { text: 'REACT', color: '#61dafb' },
+            { text: 'GIT', color: '#f34f29' },
+            { text: 'NODE.JS', color: '#68a063' }
+        ];
+
+        function createFlyingCode() {
+            const container = document.getElementById('flyingCode');
+            const lang = languages[Math.floor(Math.random() * languages.length)];
+            const element = document.createElement('div');
+            element.className = 'flying-code';
+            element.textContent = lang.text;
+            element.style.color = lang.color;
+            element.style.top = Math.random() * 100 + '%';
+            element.style.animationDuration = (10 + Math.random() * 10) + 's';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(element);
+
+            setTimeout(() => element.remove(), 20000);
+        }
+
+        setInterval(createFlyingCode, 2000);
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFlyingCode, i * 400);
+        }
+
+        // Form Submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('⚡ Message sent successfully! I will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Keyboard Sound Effect (Optional)
+        document.querySelectorAll('.key-button, .enter-key').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
